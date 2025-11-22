@@ -46,7 +46,7 @@ export async function exampleUsage() {
 	const postIter = fetchPosts(userIter);
 
 	for await (const post of postIter) {
-		console.log("\t" + `User ${post.userId} posted: "${post.title}"`);
+		console.log(`\tUser ${post.userId} posted: "${post.title}"`);
 	}
 
 	console.log();
