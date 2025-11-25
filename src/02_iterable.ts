@@ -1,7 +1,8 @@
 import { IntegerIterator } from "./01_iterator";
 
-// An object is an Iterable<T> when it has a `[Symbol.iterator]()`
+// An object is an Iterable<T> if it has a `[Symbol.iterator]()`
 // method that returns an Iterator<T>.
+// It can, but does not have to, implement the Iterable<T> interface.
 export class RangeIterable implements Iterable<number, undefined> {
 	public constructor(
 		private readonly from: number,

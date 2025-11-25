@@ -1,9 +1,8 @@
-// A generator is a function* that yields multiple values over time.
-// It automatically implements both the Iterable and Iterator interfaces.
-export function* generateIntegers(
-	from = 0,
-	to = Number.POSITIVE_INFINITY,
-): Generator<number, void> {
+// A generator function is a special kind of function (denoted by the astersik)
+// that yields multiple values over time.
+// When called, the runtime returns a Generator object
+// which implements the IterableIterator interfaces.
+export function* generateIntegers(from = 0, to = Number.POSITIVE_INFINITY): Generator<number, void> {
 	for (let current = from; current < to; current++) {
 		yield current;
 	}

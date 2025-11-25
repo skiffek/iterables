@@ -5,8 +5,10 @@ import { asyncGenerateIntegers } from "./14_async-generator";
 
 const array = Array.from({ length: 10 }, (_, i) => i); // [0, 1, 2, ..., 9]
 const createIterable = () => generateIntegers(0, 10);
-const createAsyncIterable = () => asyncGenerateIntegers(0, 0, 10);
+const createAsyncIterable = () => asyncGenerateIntegers(0, 10);
 
+// Given a collection of items, how to map them asynchronously
+// and get back the results as AsyncIterable?
 export async function exampleUsage() {
 	const mapper = async (value: number) => value;
 	let mapped: AsyncIterable<number>;

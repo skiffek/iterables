@@ -1,5 +1,6 @@
-// An object is an Iterator<T> when it has a `next()` method that returns an
+// An object is an Iterator<T> if it has a `next()` method that returns an
 // IteratorResult of form `{ done: true }` or `{ done: false, value: T }`.
+// It can, but does not have to, implement the Iterable<T> interface.
 export class IntegerIterator implements Iterator<number, undefined> {
 	public constructor(
 		private current = 0,

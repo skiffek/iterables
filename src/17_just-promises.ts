@@ -1,6 +1,6 @@
-import { fetchPostsByUserId, fetchUserOnPage, type Post, type User } from "./15_async-piping";
+import { fetchPostsByUserId, fetchUserOnPage, type Post, type User } from "./15_async-utilities.ts";
 
-export async function fetchUsers() {
+export async function fetchUsers(): Promise<User[]> {
 	const byPage = [];
 	for (let page = 0; ; page++) {
 		console.log(`웃 Fetching users from page ${page}`);
@@ -11,10 +11,10 @@ export async function fetchUsers() {
 		byPage.push(users);
 	}
 
-	return byPage.flat() as Iterable<User>;
+	return byPage.flat();
 }
 
-export async function fetchPosts(users: Iterable<User>) {
+export async function fetchPosts(users: User[]): Promise<Post[]> {
 	const postsByUser = [];
 	for (const user of users) {
 		console.log(`🖂  Fetching posts for user ${user.id}`);
@@ -23,7 +23,7 @@ export async function fetchPosts(users: Iterable<User>) {
 		postsByUser.push(posts);
 	}
 
-	return postsByUser.flat() as Iterable<Post>;
+	return postsByUser.flat();
 }
 
 export async function exampleUsage() {

@@ -1,11 +1,10 @@
 import { IntegerIterator } from "./01_iterator";
 
-// An object is an IterableIterator<T> when it is both an Iterator<T>
-// and an Iterable<T> (i.e., it has a `[Symbol.iterator]()` method that returns itself).
-export class IntegerIterableInterator
-	extends IntegerIterator
-	implements IterableIterator<number, undefined>
-{
+// An object is an IterableIterator<T> if it is both an Iterator<T>
+// and an Iterable<T>.
+// It can, but does not have to, implement the Iterator<T>,
+// Iterable<T> or even IterableIterator<T> interface.
+export class IntegerIterableInterator extends IntegerIterator implements IterableIterator<number, undefined> {
 	public [Symbol.iterator](): IterableIterator<number, undefined> {
 		return this;
 	}

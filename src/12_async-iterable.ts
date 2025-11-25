@@ -1,7 +1,8 @@
 import { AsyncIntegerIterator } from "./11_async-iterator";
 
-// An object is an AsyncIterable<T> when it has a `[Symbol.asyncIterator]()`
+// An object is an AsyncIterable<T> if it has a `[Symbol.asyncIterator]()`
 // method that immediately returns an AsyncIterator<T>.
+// It can, but does not have to, implement the AsyncIterable<T> interface.
 export class AsyncRangeIterable implements AsyncIterable<number, undefined> {
 	public constructor(
 		private readonly from: number,
